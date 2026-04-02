@@ -1,0 +1,112 @@
+══════════════════════════════════════════════════════
+  SANITECH v11 — Version Python
+  Installation et démarrage
+══════════════════════════════════════════════════════
+
+STRUCTURE DU PROJET
+───────────────────
+sanitech_python/
+├── server.py          ← Serveur principal (FastAPI)
+├── config.py          ← Configuration BD (à modifier)
+├── requirements.txt   ← Dépendances pip
+├── templates/
+│   └── admin.html     ← Interface admin
+├── assets/
+│   ├── image.png      ← Logo
+│   └── image2.png     ← Logo 2
+├── arduino/
+│   └── sanitech_cam.ino  ← Firmware ESP32 (inchangé)
+├── python/
+│   └── scanner.py     ← Scanner QR (inchangé)
+└── sql/
+    └── sanitech.sql   ← Schéma base de données
+
+
+ÉTAPE 1 — Configurer la base de données
+────────────────────────────────────────
+1. Ouvrez phpMyAdmin (http://localhost/phpmyadmin)
+2. Onglet SQL → coller et exécuter le contenu de sql/sanitech.sql
+3. Votre base de données est prête.
+
+Identifiants par défaut : jonathan / password
+
+
+ÉTAPE 2 — Vérifier config.py
+────────────────────────────────────────
+Ouvrez config.py avec le Bloc-notes.
+Si XAMPP est installé, les valeurs par défaut sont correctes :
+    DB_USER = "root"
+    DB_PASS = ""   (vide)
+    DB_NAME = "sanitech"
+
+Si vous avez un mot de passe MySQL, changez DB_PASS.
+
+PORT :
+    SERVER_PORT = 80    → http://localhost/ (XAMPP doit être arrêté)
+    SERVER_PORT = 8080  → http://localhost:8080/ (si port 80 refusé)
+
+
+ÉTAPE 3 — Installer Python (si pas encore fait)
+────────────────────────────────────────────────
+Téléchargez Python 3.11 ou 3.12 :
+    https://www.python.org/downloads/
+
+IMPORTANT : cochez "Add Python to PATH" pendant l'installation !
+
+
+ÉTAPE 4 — Installer les dépendances (UNE SEULE FOIS)
+──────────────────────────────────────────────────────
+Ouvrez CMD (touche Windows → tapez "cmd" → Entrée)
+
+Allez dans le dossier du projet :
+    cd C:\chemin\vers\sanitech_python
+
+Installez les dépendances :
+    pip install -r requirements.txt
+
+Attendez que tout soit installé (1-2 minutes).
+
+
+ÉTAPE 5 — Démarrer le serveur (CHAQUE FOIS)
+────────────────────────────────────────────
+Dans le CMD :
+    python server.py
+
+Vous devez voir :
+    ══════════════════════════════════════════════════
+      SANITECH v11 — Serveur Python
+      Admin : http://localhost/
+      API   : http://localhost/sanitech/php/api_log.php
+      WS    : ws://localhost/ws
+    ══════════════════════════════════════════════════
+
+Ouvrez http://localhost/ dans votre navigateur.
+
+
+UTILISATION QUOTIDIENNE
+────────────────────────
+1. Démarrez MySQL dans XAMPP (MySQL seulement, pas Apache)
+2. Ouvrez CMD → cd dossier_projet → python server.py
+3. Ouvrez http://localhost/ dans le navigateur
+4. Dans un autre CMD : python python/scanner.py
+
+
+IMPORTANT — scanner.py
+────────────────────────
+scanner.py n'a PAS été modifié.
+L'URL PHP_LOG_URL = "http://localhost/sanitech/php/api_log.php"
+fonctionne directement avec le serveur Python
+car le serveur gère cette même route.
+Aucune modification de scanner.py n'est nécessaire.
+
+
+EN CAS DE PROBLÈME
+────────────────────
+Port 80 refusé → changez SERVER_PORT=8080 dans config.py
+                 et lancez CMD en administrateur
+
+MySQL inaccessible → démarrez MySQL dans XAMPP
+
+ModuleNotFoundError → relancez : pip install -r requirements.txt
+
+══════════════════════════════════════════════════════

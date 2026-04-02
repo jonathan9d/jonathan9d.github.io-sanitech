@@ -1,0 +1,3248 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SANITECH — Contrôle d'accès</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #080d18;
+      --bg2: #050a13;
+      --card: #0d1626;
+      --card2: #121e32;
+      --card-hover: #172035;
+      --border: #1b2e4a;
+      --border-soft: #132038;
+      --accent: #4fa8ff;
+      --accent2: #7c3aed;
+      --accent-dim: rgba(79, 168, 255, .10);
+      --accent-glow: rgba(79, 168, 255, .22);
+      --green: #00e676;
+      --green-dim: rgba(0, 230, 118, .10);
+      --red: #ff4466;
+      --red-dim: rgba(255, 68, 102, .09);
+      --yellow: #ffb300;
+      --yellow-dim: rgba(255, 179, 0, .09);
+      --purple: #a78bfa;
+      --purple-dim: rgba(167, 139, 250, .10);
+      --text: #e4eeff;
+      --text-soft: #7a96bb;
+      --muted: #3e5470;
+      --shadow: rgba(0, 0, 0, .6);
+      --shadow-card: 0 4px 30px rgba(0, 0, 0, .45);
+      --input-bg: #080d18;
+      --scrollbar: #1b2e4a;
+      --lb1: rgba(79, 168, 255, .18);
+      --lb2: rgba(124, 58, 237, .15);
+      --lb3: rgba(0, 230, 118, .09)
+    }
+
+    :root[data-theme="light"] {
+      --bg: #eef2fa;
+      --bg2: #e3eaf6;
+      --card: #fff;
+      --card2: #f5f8ff;
+      --card-hover: #edf2fc;
+      --border: #ccdaee;
+      --border-soft: #dde8f8;
+      --accent: #1976d2;
+      --accent2: #7c3aed;
+      --accent-dim: rgba(25, 118, 210, .09);
+      --accent-glow: rgba(25, 118, 210, .18);
+      --green: #00a651;
+      --green-dim: rgba(0, 166, 81, .09);
+      --red: #d32f2f;
+      --red-dim: rgba(211, 47, 47, .07);
+      --yellow: #c17a00;
+      --yellow-dim: rgba(193, 122, 0, .08);
+      --purple: #7c3aed;
+      --purple-dim: rgba(124, 58, 237, .08);
+      --text: #0b1a30;
+      --text-soft: #3d5778;
+      --muted: #7a96bb;
+      --shadow: rgba(10, 30, 70, .09);
+      --shadow-card: 0 4px 24px rgba(10, 30, 70, .08);
+      --input-bg: #fff;
+      --scrollbar: #ccdaee;
+      --lb1: rgba(25, 118, 210, .12);
+      --lb2: rgba(124, 58, 237, .10);
+      --lb3: rgba(0, 166, 81, .08)
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar);
+      border-radius: 3px
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background .3s, color .3s;
+      font-size: 14px;
+      line-height: 1.55
+    }
+
+    /* LOGIN */
+    .lpage {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .lb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: blobD 14s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    .lb1 {
+      width: 600px;
+      height: 600px;
+      background: var(--lb1);
+      top: -200px;
+      left: -180px
+    }
+
+    .lb2 {
+      width: 500px;
+      height: 500px;
+      background: var(--lb2);
+      bottom: -150px;
+      right: -120px;
+      animation-delay: -5s
+    }
+
+    .lb3 {
+      width: 350px;
+      height: 350px;
+      background: var(--lb3);
+      top: 40%;
+      left: 55%;
+      animation-delay: -9s
+    }
+
+    @keyframes blobD {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1)
+      }
+
+      33% {
+        transform: translate(30px, -20px) scale(1.05)
+      }
+
+      66% {
+        transform: translate(-20px, 30px) scale(.95)
+      }
+    }
+
+    .lpage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(var(--border-soft) 1px, transparent 1px), linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: .2;
+      z-index: 0
+    }
+
+    .lcard {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 46px 50px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 24px 80px var(--shadow);
+      animation: cardIn .55s cubic-bezier(.22, .68, 0, 1.2) both
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    .lcard::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--purple), transparent);
+      border-radius: 2px
+    }
+
+    .llogo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 6px
+    }
+
+
+    @keyframes logoPop {
+      from {
+        opacity: 0;
+        transform: scale(.7) rotate(-6deg)
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0)
+      }
+    }
+
+    .lbrand {
+      text-align: center;
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 5px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+      animation: fU .4s ease .2s both
+    }
+
+    .lsub {
+      text-align: center;
+      font-size: .78rem;
+      color: var(--muted);
+      margin-bottom: 30px;
+      animation: fU .4s ease .3s both;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px
+    }
+
+    @keyframes fU {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .lf {
+      margin-bottom: 15px;
+      animation: fU .4s ease both
+    }
+
+    .lf:nth-child(1) {
+      animation-delay: .35s
+    }
+
+    .lf:nth-child(2) {
+      animation-delay: .42s
+    }
+
+    .lf label {
+      display: block;
+      font-size: .67rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px
+    }
+
+    .iw {
+      position: relative
+    }
+
+    .ii {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+      transition: color .2s
+    }
+
+    .lf input {
+      width: 100%;
+      padding: 12px 14px 12px 41px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .93rem;
+      transition: border-color .2s, box-shadow .2s, background .3s
+    }
+
+    .lf input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim)
+    }
+
+    .iw:focus-within .ii {
+      color: var(--accent)
+    }
+
+    .lbtn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--accent), #1a5fb4);
+      border: none;
+      border-radius: 11px;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .98rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(79, 168, 255, .35);
+      transition: filter .2s, transform .15s;
+      animation: fU .4s ease .5s both;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px
+    }
+
+    .lbtn:hover {
+      filter: brightness(1.09);
+      transform: translateY(-1px)
+    }
+
+    .lbtn:active {
+      transform: scale(.98)
+    }
+
+    .lerr {
+      margin-top: 14px;
+      padding: 11px 15px;
+      background: var(--red-dim);
+      border: 1px solid rgba(255, 68, 102, .22);
+      border-radius: 10px;
+      color: var(--red);
+      font-size: .82rem;
+      font-weight: 600;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      animation: shake .35s ease
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0)
+      }
+
+      20% {
+        transform: translateX(-6px)
+      }
+
+      40% {
+        transform: translateX(6px)
+      }
+
+      60% {
+        transform: translateX(-4px)
+      }
+
+      80% {
+        transform: translateX(4px)
+      }
+    }
+
+    .lfoot {
+      text-align: center;
+      margin-top: 18px;
+      font-size: .71rem;
+      color: var(--muted)
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 3px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      transition: color .18s;
+      border-radius: 4px
+    }
+
+    .eye-btn:hover {
+      color: var(--text)
+    }
+
+    /* HEADER */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 22px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 1px 20px var(--shadow)
+    }
+
+    .hl {
+      display: flex;
+      align-items: center;
+      gap: 11px
+    }
+
+    .hr {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .logo-img {
+      height: 80px;
+      width: 80px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0
+    }
+
+    .brand {
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .achip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-glow);
+      border-radius: 20px;
+      padding: 5px 13px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--accent)
+    }
+
+    .avat {
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .66rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0
+    }
+
+    .btnH {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s, border-color .2s, color .2s;
+      font-family: inherit
+    }
+
+    .btnThm {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text-soft)
+    }
+
+    .btnThm:hover {
+      background: var(--card-hover);
+      color: var(--text);
+      border-color: var(--accent)
+    }
+
+    .btnOut {
+      background: var(--red-dim);
+      border: 1px solid rgba(255, 68, 102, .2);
+      color: var(--red);
+      text-decoration: none
+    }
+
+    .btnOut:hover {
+      background: rgba(255, 68, 102, .16)
+    }
+
+    .isd {
+      display: inline-flex
+    }
+
+    .isl {
+      display: none
+    }
+
+    [data-theme="light"] .isd {
+      display: none
+    }
+
+    [data-theme="light"] .isl {
+      display: inline-flex
+    }
+
+    .wsi {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      transition: all .3s
+    }
+
+    .wsi.connected {
+      color: var(--green);
+      border-color: rgba(0, 230, 118, .25);
+      background: var(--green-dim)
+    }
+
+    .wsi.error {
+      color: var(--red);
+      border-color: rgba(255, 68, 102, .25);
+      background: var(--red-dim)
+    }
+
+    .wsdot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pls 1.8s infinite
+    }
+
+    .sndbtn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-soft);
+      transition: all .2s;
+      font-family: inherit
+    }
+
+    .sndbtn.on {
+      color: var(--green);
+      border-color: rgba(0, 230, 118, .3);
+      background: var(--green-dim)
+    }
+
+    /* SCAN FLASH */
+    #scan-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .3s ease
+    }
+
+    #scan-flash.show {
+      display: flex;
+      opacity: 1
+    }
+
+    #scan-flash.entree {
+      background: rgba(0, 230, 118, .32)
+    }
+
+    #scan-flash.sortie {
+      background: rgba(255, 68, 102, .26)
+    }
+
+    .sf-icon {
+      animation: sfPop .3s cubic-bezier(.34, 1.56, .64, 1) both
+    }
+
+    .sf-name {
+      margin-top: 10px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      font-family: 'Segoe UI', sans-serif;
+      letter-spacing: 1px
+    }
+
+    #scan-flash.entree .sf-name {
+      color: #00e676
+    }
+
+    #scan-flash.sortie .sf-name {
+      color: #ff4466
+    }
+
+    @keyframes sfPop {
+      from {
+        transform: scale(.3);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    /* PHOTO PROFIL */
+    .u-photo {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      vertical-align: middle;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+
+    .u-photo:hover {
+      transform: scale(1.1);
+    }
+
+    .u-ph {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .65rem;
+      font-weight: 800;
+      color: #fff;
+      vertical-align: middle;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+
+    .photo-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: .70rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      transition: all .18s
+    }
+
+    .photo-lbl:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .photo-lbl input {
+      display: none
+    }
+
+    /* REFRESH BAR */
+    #rbar {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 5px 22px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .71rem;
+      color: var(--muted)
+    }
+
+    .pdot {
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pls 1.8s ease-in-out infinite
+    }
+
+    @keyframes pls {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .3;
+        transform: scale(.65)
+      }
+    }
+
+    .mla {
+      margin-left: auto;
+      opacity: .5
+    }
+
+    /* SESSION WARNING */
+    #sw {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 400;
+      background: var(--card);
+      border: 1px solid var(--yellow);
+      border-radius: 10px;
+      padding: 10px 20px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px var(--shadow);
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--yellow);
+      white-space: nowrap
+    }
+
+    #sw .swb {
+      margin-left: 8px;
+      padding: 4px 12px;
+      background: var(--yellow-dim);
+      border: 1px solid rgba(255, 179, 0, .3);
+      border-radius: 6px;
+      color: var(--yellow);
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit
+    }
+
+    /* TABS */
+    .tabs {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 22px;
+      display: flex;
+      gap: 2px;
+      overflow-x: auto
+    }
+
+    .tbtn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 13px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: .83rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: none;
+      background: none;
+      border-bottom: 2px solid transparent;
+      transition: color .18s, border-color .18s;
+      white-space: nowrap
+    }
+
+    .tbtn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent)
+    }
+
+    .tbtn:hover:not(.active) {
+      color: var(--text-soft)
+    }
+
+    /* Settings button in header */
+    .settings-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s, border-color .2s, color .2s;
+      font-family: inherit;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    .settings-btn:hover {
+      background: var(--card-hover);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tc {
+      display: none
+    }
+
+    .tc.active {
+      display: block;
+      animation: tabIn .25s ease
+    }
+
+    @keyframes tabIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* MAIN */
+    main {
+      padding: 26px 22px;
+      max-width: 1300px;
+      margin: auto
+    }
+
+    .stit {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .67rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      margin: 26px 0 12px
+    }
+
+    .stit::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-soft), transparent);
+      margin-left: 4px
+    }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .sc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      flex: 1;
+      min-width: 130px;
+      transition: background .3s, transform .2s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+      cursor: default
+    }
+
+    .sc:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card)
+    }
+
+    .sc::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 14px 14px 0 0
+    }
+
+    .sc.gr::before {
+      background: linear-gradient(90deg, var(--green), #00c853)
+    }
+
+    .sc.bl::before {
+      background: linear-gradient(90deg, var(--accent), var(--purple))
+    }
+
+    .sc.re::before {
+      background: linear-gradient(90deg, var(--red), #ff6090)
+    }
+
+    .sc.ye::before {
+      background: linear-gradient(90deg, var(--yellow), #ffca28)
+    }
+
+    .sc.pu::before {
+      background: linear-gradient(90deg, var(--purple), var(--accent2))
+    }
+
+    .sl {
+      font-size: .68rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-weight: 700
+    }
+
+    .sv {
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1;
+      transition: transform .3s
+    }
+
+    .sc:hover .sv {
+      transform: scale(1.04)
+    }
+
+    .sc.gr .sv {
+      color: var(--green)
+    }
+
+    .sc.bl .sv {
+      color: var(--accent)
+    }
+
+    .sc.re .sv {
+      color: var(--red)
+    }
+
+    .sc.ye .sv {
+      color: var(--yellow)
+    }
+
+    .sc.pu .sv {
+      color: var(--purple)
+    }
+
+    /* TABLES */
+    .tw {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      overflow-x: auto;
+      box-shadow: var(--shadow-card)
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card)
+    }
+
+    th {
+      background: var(--card2);
+      padding: 11px 15px;
+      text-align: left;
+      font-size: .66rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    td {
+      padding: 11px 15px;
+      border-top: 1px solid var(--border-soft);
+      font-size: .855rem;
+      transition: background .12s
+    }
+
+    tbody tr:hover td {
+      background: var(--card-hover)
+    }
+
+    tbody tr:first-child td {
+      border-top: none
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: .7rem;
+      font-weight: 700
+    }
+
+    .be {
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid rgba(0, 230, 118, .18)
+    }
+
+    .bs {
+      background: var(--red-dim);
+      color: var(--red);
+      border: 1px solid rgba(255, 68, 102, .15)
+    }
+
+    .ba {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent-glow)
+    }
+
+    .bu {
+      background: rgba(60, 80, 110, .08);
+      color: var(--text-soft);
+      border: 1px solid rgba(60, 80, 110, .18)
+    }
+
+    .idc {
+      display: inline-block;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-family: 'Courier New', monospace;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: .6px
+    }
+
+    .ldot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pls 1.8s infinite;
+      margin-right: 5px;
+      vertical-align: middle
+    }
+
+    .empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      color: var(--muted);
+      font-size: .875rem;
+      gap: 10px;
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border)
+    }
+
+    .empty svg {
+      opacity: .25
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 17px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: filter .18s, transform .12s;
+      white-space: nowrap
+    }
+
+    .btn:hover {
+      filter: brightness(1.1)
+    }
+
+    .btn:active {
+      transform: scale(.97)
+    }
+
+    .bp {
+      background: linear-gradient(135deg, var(--accent), #1a5fb4);
+      color: #fff;
+      box-shadow: 0 3px 14px var(--accent-dim)
+    }
+
+    .bd {
+      background: var(--red-dim);
+      color: var(--red);
+      border: 1px solid rgba(255, 68, 102, .2)
+    }
+
+    .bw {
+      background: var(--yellow-dim);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 179, 0, .2)
+    }
+
+    .bpu {
+      background: var(--purple-dim);
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, .2)
+    }
+
+    .bg_ {
+      background: var(--card2);
+      color: var(--text-soft);
+      border: 1px solid var(--border)
+    }
+
+    .bg_:hover {
+      color: var(--text);
+      border-color: var(--accent)
+    }
+
+    .bsm {
+      padding: 5px 11px;
+      font-size: .74rem;
+      border-radius: 7px
+    }
+
+    .bxs {
+      padding: 4px 8px;
+      font-size: .70rem;
+      border-radius: 6px
+    }
+
+    /* FORMS */
+    .fc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card)
+    }
+
+    .fct {
+      font-size: .9rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--border-soft)
+    }
+
+    .fg {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px
+    }
+
+    .fg label,
+    .fm label {
+      display: block;
+      font-size: .67rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      margin-bottom: 5px
+    }
+
+    .fg input,
+    .fg select,
+    .fm input {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .875rem;
+      transition: border-color .18s, background .3s, box-shadow .18s;
+      appearance: none;
+      -webkit-appearance: none
+    }
+
+    .fg input:focus,
+    .fg select:focus,
+    .fm input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim)
+    }
+
+    .fa {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .hint {
+      font-size: .68rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4
+    }
+
+    .pw {
+      position: relative
+    }
+
+    .pw input {
+      padding-right: 42px
+    }
+
+    /* SEARCH */
+    .sb {
+      position: relative;
+      margin-bottom: 14px
+    }
+
+    .sb input {
+      width: 100%;
+      padding: 10px 14px 10px 41px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .875rem;
+      transition: border-color .18s, box-shadow .18s
+    }
+
+    .sb input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim)
+    }
+
+    .si {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex
+    }
+
+    .sc2 {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      display: none;
+      align-items: center;
+      padding: 2px;
+      border-radius: 4px
+    }
+
+    .sc2:hover {
+      color: var(--red)
+    }
+
+    .sb input:not(:placeholder-shown)~.sc2 {
+      display: flex
+    }
+
+    /* TOOLBAR / DROPDOWN */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px
+    }
+
+    .dd {
+      position: relative;
+      display: inline-block
+    }
+
+    .ddm {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px var(--shadow);
+      min-width: 210px;
+      z-index: 300;
+      overflow: hidden;
+      display: none;
+      animation: dIn .18s ease
+    }
+
+    .ddm.open {
+      display: block
+    }
+
+    @keyframes dIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    .di {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      font-size: .84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: background .15s;
+      border: none;
+      background: none;
+      width: 100%;
+      font-family: inherit;
+      text-align: left
+    }
+
+    .di:hover {
+      background: var(--card-hover);
+      color: var(--text)
+    }
+
+    .di.danger {
+      color: var(--red)
+    }
+
+    .di.danger:hover {
+      background: var(--red-dim)
+    }
+
+    .dsep {
+      height: 1px;
+      background: var(--border-soft);
+      margin: 4px 0
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .chip {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--muted);
+      transition: all .15s
+    }
+
+    .chip.ca {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: var(--accent-glow)
+    }
+
+    .chip.ce {
+      background: var(--green-dim);
+      color: var(--green);
+      border-color: rgba(0, 230, 118, .2)
+    }
+
+    .chip.cs {
+      background: var(--red-dim);
+      color: var(--red);
+      border-color: rgba(255, 68, 102, .18)
+    }
+
+    /* DATE FILTER */
+    .dfbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px
+    }
+
+    .dfbar label {
+      font-size: .68rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .8px
+    }
+
+    .dfbar input[type=date] {
+      padding: 6px 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .82rem
+    }
+
+    .dfbar input[type=date]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-dim)
+    }
+
+    /* MODAL */
+    .mb {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s
+    }
+
+    .mb.open {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 60px var(--shadow);
+      transform: scale(.93) translateY(12px);
+      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1)
+    }
+
+    .mb.open .modal {
+      transform: scale(1) translateY(0)
+    }
+
+    .mh {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft)
+    }
+
+    .mt_ {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .mc {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      transition: color .18s, background .18s
+    }
+
+    .mc:hover {
+      color: var(--red);
+      background: var(--red-dim)
+    }
+
+    .fm {
+      margin-bottom: 14px
+    }
+
+    .ma {
+      margin-top: 22px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end
+    }
+
+    /* USER PROFILE MODAL */
+    .profile-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .profile-info {
+      text-align: center;
+    }
+
+    .profile-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .profile-status {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .profile-status.present {
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    .profile-status.absent {
+      background: var(--red-dim);
+      color: var(--red);
+    }
+
+    /* CHARTS */
+    .cgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-top: 8px
+    }
+
+    .cc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-card)
+    }
+
+    .cct {
+      font-size: .88rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft)
+    }
+
+    .tub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px
+    }
+
+    .tubn {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .tubc {
+      font-size: .75rem;
+      color: var(--accent);
+      font-weight: 800;
+      min-width: 30px;
+      text-align: right
+    }
+
+    .tubtr {
+      flex: 2;
+      background: var(--border-soft);
+      border-radius: 4px;
+      height: 6px;
+      overflow: hidden
+    }
+
+    .tubfi {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      border-radius: 4px;
+      transition: width .6s ease
+    }
+
+    /* QR */
+    .ql {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px
+    }
+
+    @media(max-width:720px) {
+      .ql {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .qcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow-card)
+    }
+
+    .qprev {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px;
+      background: var(--bg2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      min-height: 220px;
+      justify-content: center
+    }
+
+    .qidb {
+      font-family: 'Courier New', monospace;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 3px
+    }
+
+    /* SETTINGS */
+    .sgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 8px
+    }
+
+    .ss {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card)
+    }
+
+    .ssh {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: .84rem;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--card2)
+    }
+
+    .ssb {
+      padding: 20px
+    }
+
+    .ir {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: .84rem
+    }
+
+    .ir:last-child {
+      border-bottom: none
+    }
+
+    .il {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .iv {
+      font-weight: 700;
+      color: var(--text);
+      font-family: 'Courier New', monospace;
+      font-size: .79rem
+    }
+
+    .iv.gr {
+      color: var(--green)
+    }
+
+    .iv.ac {
+      color: var(--accent)
+    }
+
+    .sfg {
+      margin-bottom: 12px
+    }
+
+    .sfg label {
+      display: block;
+      font-size: .67rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      margin-bottom: 5px
+    }
+
+    .sfg input {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .875rem;
+      transition: border-color .18s, background .3s, box-shadow .18s
+    }
+
+    .sfg input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim)
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: .855rem;
+      font-weight: 700;
+      box-shadow: 0 8px 32px var(--shadow);
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(12px) scale(.96);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 360px
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1)
+    }
+
+    .toast-s {
+      background: var(--card);
+      border: 1px solid rgba(0, 230, 118, .3);
+      color: var(--green)
+    }
+
+    .toast-e {
+      background: var(--card);
+      border: 1px solid rgba(255, 68, 102, .3);
+      color: var(--red)
+    }
+
+    .ag {
+      display: flex;
+      gap: 5px;
+      align-items: center
+    }
+
+    .sl2 {
+      color: var(--muted);
+      font-size: .74rem;
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .llogo img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 0;
+      box-shadow: none;
+      animation: logoPop .6s cubic-bezier(.34, 1.56, .64, 1) .1s both
+    }
+
+    /* IMAGE DE FOND GAUCHE */
+    .bg-left-img {
+      position: fixed;
+      right: 0;
+      top: 60px;
+      bottom: 0;
+      width: 350px;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .bg-left-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left center;
+      opacity: 0.15;
+      filter: blur(0.5px);
+    }
+
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Improved QR Select */
+    .qr-select-enhanced {
+      position: relative;
+    }
+
+    .qr-select-enhanced select {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .875rem;
+      cursor: pointer;
+    }
+
+    .qr-user-preview {
+      margin-top: 8px;
+      padding: 8px;
+      background: var(--bg2);
+      border-radius: 8px;
+      font-size: .8rem;
+      display: none;
+    }
+
+    .qr-user-preview.show {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Add User Form Improved */
+    .add-user-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .add-user-field {
+      margin-bottom: 0;
+    }
+
+    .add-user-field.full-width {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 640px) {
+      .add-user-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .add-user-field.full-width {
+        grid-column: span 1;
+      }
+    }
+
+    /* Add User Form Improved */
+    .add-user-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+
+    .add-user-field {
+      margin-bottom: 0;
+    }
+
+    .add-user-field label {
+      display: block;
+      font-size: .67rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      margin-bottom: 5px;
+    }
+
+    .add-user-field input,
+    .add-user-field select {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .875rem;
+      transition: border-color .18s, background .3s, box-shadow .18s;
+    }
+
+    .add-user-field input:focus,
+    .add-user-field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    .add-user-field.full-width {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 640px) {
+      .add-user-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .add-user-field.full-width {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SCAN FLASH -->
+  <div id="scan-flash">
+    <div class="sf-icon" id="sf-icon"></div>
+    <div class="sf-name" id="sf-name"></div>
+  </div>
+  <div id="sw"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      style="display:inline-block;vertical-align:middle">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg> Session expire dans <strong id="scd">120</strong>s <button class="swb" onclick="resetIn()">Rester
+      connecté</button></div>
+  <div id="toast"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="hl">
+      <img class="logo-img" src="/assets/image.png" alt="Logo" onerror="this.style.display='none'">
+      <span class="brand">SANITECH</span>
+    </div>
+    <div class="hr">
+      {% if logged_in %}
+      <span class="wsi" id="wsi"><span class="wsdot"></span><span id="wst">Connexion WS...</span></span>
+      <button class="sndbtn on" id="sndbtn" onclick="toggleSnd()"><svg xmlns="http://www.w3.org/2000/svg" width="13"
+          height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg> <span id="sndlbl">Son</span></button>
+      <div class="achip">
+        <div class="avat">{{ admin_nom[:2].upper() }}</div>{{ admin_nom }}
+      </div>
+      <button class="settings-btn" onclick="sw('settings')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+      {% endif %}
+      <button class="btnH btnThm" onclick="toggleThm()">
+        <span class="isd"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="display:inline-block;vertical-align:middle">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg></span><span class="isl"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg></span>
+        <span id="tlbl">Clair</span>
+      </button>
+      {% if logged_in %}
+      <a class="btnH btnOut" href="/logout"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg> Déconnexion</a>
+      <img class="logo-img" src="/assets/imagevrai.png" alt="" onerror="this.style.display='none'">
+      {% endif %}
+    </div>
+  </header>
+
+  {% if not logged_in %}
+  <!-- LOGIN -->
+  <div class="lpage">
+    <div class="lb lb1"></div>
+    <div class="lb lb2"></div>
+    <div class="lb lb3"></div>
+    <div class="lcard">
+      <div class="llogo"><img src="/assets/image.png" alt="SANITECH" onerror="this.style.display='none'"></div>
+      <p class="lbrand">SANITECH</p>
+      <p class="lsub"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="display:inline-block;vertical-align:middle">
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg> Espace réservé aux administrateurs</p>
+      <form method="POST" action="/login">
+        <div class="lf">
+          <label>Nom d'utilisateur</label>
+          <div class="iw"><span class="ii"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg></span>
+            <input type="text" name="nom" placeholder="Votre nom" required autocomplete="username">
+          </div>
+        </div>
+        <div class="lf">
+          <label>Mot de passe</label>
+          <div class="iw pw"><span class="ii" style="left:13px"><svg xmlns="http://www.w3.org/2000/svg" width="15"
+                height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                <path
+                  d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+              </svg></span>
+            <input type="password" id="lp" name="pass" placeholder="••••••••" required autocomplete="current-password"
+              style="padding-left:41px">
+            <button type="button" class="eye-btn" onclick="tp('lp','eo','ef')">
+              <span id="eo"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  style="display:inline-block;vertical-align:middle">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg></span><span id="ef" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                  height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg></span>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="lbtn">Se connecter</button>
+      </form>
+      {% if error %}<div class="lerr"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="display:inline-block;vertical-align:middle;margin-right:6px">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg> {{ error }}</div>{% endif %}
+    </div>
+  </div>
+
+  {% else %}
+  <!-- IMAGE FOND GAUCHE -->
+  <div class="bg-left-img">
+    <img src="/assets/imagevrai.png" alt="" onerror="this.style.display='none'">
+  </div>
+  <!-- APP -->
+  <div id="rbar">
+    <div class="pdot"></div><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      style="display:inline-block;vertical-align:middle">
+      <polyline points="23 4 23 10 17 10" />
+      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+    </svg>
+    <span id="rstat">Connexion WebSocket...</span>
+    <span class="mla"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        style="display:inline-block;vertical-align:middle">
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+      </svg> Dernière maj : <strong id="lupd">{{ now }}</strong></span>
+  </div>
+
+  <div class="tabs">
+    <button class="tbtn" id="btn-tab-dashboard" onclick="sw('dashboard')"><svg xmlns="http://www.w3.org/2000/svg"
+        width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"
+        style="display:inline-block;vertical-align:middle;margin-right:4px">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+      </svg>Tableau de bord</button>
+    <button class="tbtn" id="btn-tab-analytics" onclick="sw('analytics')"><svg xmlns="http://www.w3.org/2000/svg"
+        width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"
+        style="display:inline-block;vertical-align:middle;margin-right:4px">
+        <line x1="18" y1="20" x2="18" y2="10" />
+        <line x1="12" y1="20" x2="12" y2="4" />
+        <line x1="6" y1="20" x2="6" y2="14" />
+        <line x1="2" y1="20" x2="22" y2="20" />
+      </svg>Analytiques</button>
+    <button class="tbtn" id="btn-tab-users" onclick="sw('users')"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+        height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>Utilisateurs</button>
+    <button class="tbtn" id="btn-tab-history" onclick="sw('history')"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+        height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px">
+        <polyline points="12 8 12 12 14 14" />
+        <path d="M3.05 11a9 9 0 1 1 .5 4" />
+        <polyline points="3 16 3 11 8 11" />
+      </svg>Historique</button>
+    <button class="tbtn" id="btn-tab-qr" onclick="sw('qr')"><svg xmlns="http://www.w3.org/2000/svg" width="14"
+        height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px">
+        <rect x="3" y="3" width="5" height="5" />
+        <rect x="16" y="3" width="5" height="5" />
+        <rect x="3" y="16" width="5" height="5" />
+        <path d="M21 16h-3v3" />
+        <path d="M21 21h-1" />
+        <path d="M16 21v-3" />
+      </svg>QR Codes</button>
+  </div>
+
+  <main>
+
+    <!-- DASHBOARD -->
+    <div id="tab-dashboard" class="tc">
+      <div class="stit"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="display:inline-block;vertical-align:middle;margin-right:4px">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>Résumé du jour</div>
+      <div class="stats">
+        <div class="sc gr">
+          <div class="sl">Présents</div>
+          <div class="sv" id="sp">{{ stats.presents }}</div>
+        </div>
+        <div class="sc bl">
+          <div class="sl">Entrées aujourd'hui</div>
+          <div class="sv" id="se">{{ stats.entrees }}</div>
+        </div>
+        <div class="sc re">
+          <div class="sl">Sorties aujourd'hui</div>
+          <div class="sv" id="ss">{{ stats.sorties }}</div>
+        </div>
+        <div class="sc ye">
+          <div class="sl">Utilisateurs</div>
+          <div class="sv" id="su">{{ stats.users }}</div>
+        </div>
+        <div class="sc bl">
+          <div class="sl">Administrateurs</div>
+          <div class="sv" id="sa">{{ stats.admins }}</div>
+        </div>
+        <div class="sc pu">
+          <div class="sl">Total logs</div>
+          <div class="sv" id="sl">{{ stats.logs }}</div>
+        </div>
+      </div>
+      <div class="stit"><span class="ldot"></span> Présents actuellement</div>
+      <div class="empty" id="pe" {% if presents %}style="display:none" {% endif %}><svg
+          xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+          style="display:block;margin:0 auto 8px;opacity:.25">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg> Aucune personne présente.</div>
+      <div class="tw" id="pw" {% if not presents %}style="display:none" {% endif %}>
+        <table>
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Entrée</th>
+              <th>Durée</th>
+            </tr>
+          </thead>
+          <tbody id="ptb">
+            {% for p in presents %}
+            <tr>
+              <td>{% if p.photo %}<img class="u-photo" src="/photos/{{ p.photo }}" alt=""
+                  onclick="showUserProfile({{ p.id }})">{% else %}<div class="u-ph"
+                  onclick="showUserProfile({{ p.id }})">{{ (p.prenom[:1]+p.nom[:1])|upper }}</div>{% endif %}</td>
+              <td><span class="idc">{{ p.id }}</span></td>
+              <td>{{ p.nom }}</td>
+              <td>{{ p.prenom }}</td>
+              <td>{{ p.entree }}</td>
+              <td class="duree-cell" data-ts="{{ p.entree_ts }}">{{ p.duree }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ANALYTIQUES -->
+    <div id="tab-analytics" class="tc">
+      <div class="stit"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="display:inline-block;vertical-align:middle;margin-right:4px">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+          <line x1="2" y1="20" x2="22" y2="20" />
+        </svg>Activité</div>
+      <div class="cgrid">
+        <div class="cc" style="grid-column:1/-1">
+          <p class="cct"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              style="display:inline-block;vertical-align:middle;margin-right:4px">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+              <line x1="2" y1="20" x2="22" y2="20" />
+            </svg>Entrées &amp; Sorties — Aujourd'hui (par heure)</p>
+          <canvas id="chH" height="80"></canvas>
+        </div>
+        <div class="cc">
+          <p class="cct"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              style="display:inline-block;vertical-align:middle;margin-right:4px">
+              <polyline points="12 8 12 12 14 14" />
+              <path d="M3.05 11a9 9 0 1 1 .5 4" />
+              <polyline points="3 16 3 11 8 11" />
+            </svg>7 derniers jours</p>
+          <canvas id="ch7" height="160"></canvas>
+        </div>
+        <div class="cc">
+          <p class="cct"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              style="display:inline-block;vertical-align:middle;margin-right:4px">
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+            </svg>Top 5 utilisateurs (7 jours)</p>
+          <div style="margin-top:8px">
+            {% set max_cnt = top_users[0].cnt if top_users else 1 %}
+            {% for tu in top_users %}
+            <div class="tub">
+              <span class="tubn">{{ tu.prenom }} {{ tu.nom }}</span>
+              <div class="tubtr">
+                <div class="tubfi" style="width:{{ (tu.cnt / max_cnt * 100)|int }}%"></div>
+              </div>
+              <span class="tubc">{{ tu.cnt }}×</span>
+            </div>
+            {% else %}
+            <p style="color:var(--muted);font-size:.82rem;text-align:center;padding:20px 0">Aucune donnée</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UTILISATEURS -->
+    <div id="tab-users" class="tc">
+      <div class="stit"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="display:inline-block;vertical-align:middle">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="16" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+        </svg> Ajouter un utilisateur</div>
+      <div class="fc">
+        <p class="fct"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="display:inline-block;vertical-align:middle">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="16" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+          </svg> Nouvel utilisateur</p>
+        <div class="add-user-grid">
+          <div class="add-user-field">
+            <label>Nom *</label>
+            <input type="text" id="u-nom" placeholder="Nom de famille">
+          </div>
+          <div class="add-user-field">
+            <label>Prénom *</label>
+            <input type="text" id="u-prenom" placeholder="Prénom">
+          </div>
+          <div class="add-user-field">
+            <label>ID (optionnel, 1-100)</label>
+            <input type="number" id="u-cid" placeholder="Auto" min="1" max="100">
+          </div>
+          <div class="add-user-field">
+            <label>Rôle</label>
+            <select id="u-role"
+              style="width:100%;padding:9px 12px;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:inherit;appearance:none">
+              <option value="user">Utilisateur</option>
+              <option value="admin">Administrateur</option>
+            </select>
+          </div>
+          <div class="add-user-field full-width">
+            <label>Mot de passe <span style="color:var(--red);">(obligatoire pour admin)</span></label>
+            <div class="pw">
+              <input type="password" id="u-pass" placeholder="Requis si admin">
+              <button type="button" class="eye-btn" onclick="tp('u-pass','ua-o','ua-f')">
+                <span id="ua-o"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="display:inline-block;vertical-align:middle">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg></span>
+                <span id="ua-f" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg></span>
+              </button>
+            </div>
+            <p class="hint">Obligatoire pour les admins</p>
+          </div>
+        </div>
+        <div class="fa">
+          <button class="btn bp" onclick="addUser()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              style="display:inline-block;vertical-align:middle;margin-right:4px">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+            Ajouter
+          </button>
+        </div>
+      </div>
+
+      <div class="stit"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="display:inline-block;vertical-align:middle;margin-right:4px">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>Tous les utilisateurs <span id="ucb"
+          style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-soft)">({{ all_users|length
+          }})</span></div>
+      <div class="sb"><span class="si"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg></span>
+        <input type="text" id="usrch" placeholder="Rechercher par nom, prénom ou ID..." oninput="filtU(this.value)"
+          autocomplete="off">
+        <button class="sc2" onclick="clrU()"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg></button>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Rôle</th>
+              <th>Créé le</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="utb">
+            {% for u in all_users %}
+            <tr data-s="{{ (u.id|string + ' ' + u.nom + ' ' + u.prenom)|lower }}">
+              <td>{% if u.photo %}<img class="u-photo" src="/photos/{{ u.photo }}" alt="" id="uph-{{ u.id }}"
+                  onclick="showUserProfile({{ u.id }})">{% else %}
+                <div class="u-ph" id="uph-{{ u.id }}" onclick="showUserProfile({{ u.id }})">{{
+                  (u.prenom[:1]+u.nom[:1])|upper }}</div>{% endif %}
+              </td>
+              <td><span class="idc">{{ u.id }}</span></td>
+              <td>{{ u.nom }}</td>
+              <td>{{ u.prenom }}</td>
+              <td>{% if u.role == 'admin' %}<span class="badge ba"><svg xmlns="http://www.w3.org/2000/svg" width="11"
+                    height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg> Admin</span>{% else %}<span class="badge bu"><svg xmlns="http://www.w3.org/2000/svg" width="11"
+                    height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg> User</span>{% endif %}</td>
+              <td style="color:var(--text-soft)">{{ u.created_at }}</td>
+              <td>
+                <div class="ag">
+                  <label class="photo-lbl" title="Photo profil">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                    Photo
+                    <input type="file" accept=".jpg,.jpeg,.png,.webp" onchange="uploadPhoto({{ u.id }},this)">
+                  </label>
+                  <button class="btn bpu bxs"
+                    onclick="opnEdit({{ u.id }},'{{ u.nom|replace("'","\\'") }}','{{ u.prenom|replace("'","\\'") }}')"><svg
+                      xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      style="display:inline-block;vertical-align:middle">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg> Modifier</button>
+                  <button class="btn bg_ bxs" onclick="opnQRU({{ u.id }},'{{ u.nom }}','{{ u.prenom }}')"><svg
+                      xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      style="display:inline-block;vertical-align:middle">
+                      <rect x="3" y="3" width="5" height="5" />
+                      <rect x="16" y="3" width="5" height="5" />
+                      <rect x="3" y="16" width="5" height="5" />
+                    </svg> QR</button>
+                  {% if u.id != current_admin_id %}
+                  <button class="btn bd bxs" onclick="delUser({{ u.id }},'{{ u.prenom }} {{ u.nom }}')"><svg
+                      xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      style="display:inline-block;vertical-align:middle">
+                      <polyline points="3 6 5 6 21 6" />
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                      <path d="M10 11v6" />
+                      <path d="M14 11v6" />
+                      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                    </svg> Supprimer</button>
+                  {% else %}<span class="sl2"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11"
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg> Vous</span>{% endif %}
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div id="nour" style="display:none" class="empty"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round" style="display:block;margin:0 auto 8px;opacity:.25">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg> Aucun résultat.</div>
+    </div>
+
+    <!-- HISTORIQUE -->
+    <div id="tab-history" class="tc">
+      <form method="GET" action="/admin">
+        <input type="hidden" name="tab" value="history">
+        <div class="dfbar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="display:inline-block;vertical-align:middle">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+          </svg>
+          <label>Du</label><input type="date" name="df" value="{{ df }}" max="{{ today }}">
+          <label>Au</label><input type="date" name="dt" value="{{ dt }}" max="{{ today }}">
+          <button type="submit" class="btn bp bsm"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg> Filtrer</button>
+          {% if df or dt %}
+          <a href="/admin?tab=history" class="btn bg_ bsm"><svg xmlns="http://www.w3.org/2000/svg" width="13"
+              height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg> Effacer</a>
+          <span style="font-size:.75rem;color:var(--accent);font-weight:700">{{ filter_count|default(logs|length) }}
+            résultat(s)</span>
+          {% endif %}
+        </div>
+      </form>
+      <div class="toolbar">
+        <div class="chips">
+          <button class="chip ca" id="fa" onclick="fLog('all')">Tout</button>
+          <button class="chip" id="fe" onclick="fLog('entree')"><svg xmlns="http://www.w3.org/2000/svg" width="11"
+              height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+              <polyline points="20 6 9 17 4 12" />
+            </svg> Entrées</button>
+          <button class="chip" id="fs" onclick="fLog('sortie')"><svg xmlns="http://www.w3.org/2000/svg" width="11"
+              height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+              <path d="M13 4H6a2 2 0 0 0-2 2v14" />
+              <path d="M4 20h16" />
+              <rect x="13" y="4" width="7" height="16" rx="1" />
+            </svg> Sorties</button>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn bg_ bsm" onclick="expCSV()"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg> CSV</button>
+          <div class="dd">
+            <button class="btn bd bsm" onclick="tDD('ddm')"><svg xmlns="http://www.w3.org/2000/svg" width="13"
+                height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+              </svg> Supprimer ▾</button>
+            <div class="ddm" id="ddm">
+              <button class="di danger" onclick="delLogs('today');tDD('ddm')"><svg xmlns="http://www.w3.org/2000/svg"
+                  width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg> Logs d'aujourd'hui</button>
+              <div class="dsep"></div>
+              <button class="di danger" onclick="delLogs('all');tDD('ddm')"><svg xmlns="http://www.w3.org/2000/svg"
+                  width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                </svg> Tout l'historique</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="empty" id="le" {% if logs %}style="display:none" {% endif %}><svg xmlns="http://www.w3.org/2000/svg"
+          width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 8px;opacity:.25">
+          <polyline points="12 8 12 12 14 14" />
+          <path d="M3.05 11a9 9 0 1 1 .5 4" />
+          <polyline points="3 16 3 11 8 11" />
+        </svg> Aucun événement.</div>
+      <div class="tw" id="lw" {% if not logs %}style="display:none" {% endif %}>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Photo</th>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Action</th>
+              <th>Date &amp; Heure</th>
+            </tr>
+          </thead>
+          <tbody id="ltb">
+            {% for l in logs %}
+            <tr data-type="{{ l.type }}">
+              <td style="color:var(--muted);font-size:.73rem;font-family:'Courier New',monospace">{{ l.id }}</td>
+              <td>{% if l.photo %}<img class="u-photo" src="/photos/{{ l.photo }}" alt=""
+                  onclick="showUserProfile({{ l.user_id }})">{% else %}<div class="u-ph"
+                  onclick="showUserProfile({{ l.user_id }})">{{ (l.prenom[:1]+l.nom[:1])|upper }}</div>{% endif %}</td>
+              <td><span class="idc">{{ l.user_id }}</span></td>
+              <td>{{ l.nom }}</td>
+              <td>{{ l.prenom }}</td>
+              <td>{% if l.type == 'entree' %}<span class="badge be"><svg xmlns="http://www.w3.org/2000/svg" width="11"
+                    height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg> Entrée</span>{% else %}<span class="badge bs"><svg xmlns="http://www.w3.org/2000/svg"
+                    width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                    <path d="M13 4H6a2 2 0 0 0-2 2v14" />
+                    <path d="M4 20h16" />
+                    <rect x="13" y="4" width="7" height="16" rx="1" />
+                  </svg> Sortie</span>{% endif %}</td>
+              <td style="color:var(--text-soft);font-family:'Courier New',monospace;font-size:.78rem">{{ l.datetime }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- QR CODES -->
+    <div id="tab-qr" class="tc">
+      <div class="stit"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="display:inline-block;vertical-align:middle;margin-right:4px">
+          <rect x="3" y="3" width="5" height="5" />
+          <rect x="16" y="3" width="5" height="5" />
+          <rect x="3" y="16" width="5" height="5" />
+          <path d="M21 16h-3v3" />
+        </svg>Générateur de QR Codes</div>
+      <div class="ql">
+        <div class="qcard">
+          <p class="fct"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              style="display:inline-block;vertical-align:middle">
+              <rect x="3" y="3" width="5" height="5" />
+              <rect x="16" y="3" width="5" height="5" />
+              <rect x="3" y="16" width="5" height="5" />
+            </svg> Configurer</p>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="qr-select-enhanced">
+              <label
+                style="font-size:.67rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px;display:block">Utilisateur
+                existant</label>
+              <select id="qrsel" onchange="qrSel(this.value)">
+                <option value="">-- Sélectionner un utilisateur --</option>
+                {% for u in all_users %}
+                <option value="{{ u.id }}" data-nom="{{ u.nom }}" data-prenom="{{ u.prenom }}">#{{ '%03d'|format(u.id)
+                  }} — {{ u.prenom }} {{ u.nom }}</option>
+                {% endfor %}
+              </select>
+              <div id="qrUserPreview" class="qr-user-preview"></div>
+            </div>
+            <p style="text-align:center;color:var(--muted);font-size:.75rem;font-weight:700">— OU —</p>
+            <div><label
+                style="font-size:.67rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px;display:block">ID
+                manuel (1–100)</label>
+              <input type="number" id="qrid" min="1" max="100" placeholder="ID" oninput="qrId(this.value)"
+                style="width:100%;padding:9px 12px;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:inherit;font-size:.875rem">
+            </div>
+            <div><label
+                style="font-size:.67rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px;display:block">Nom
+                affiché (optionnel)</label>
+              <input type="text" id="qrname" placeholder="Nom de la personne" oninput="qrCN=this.value"
+                style="width:100%;padding:9px 12px;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:inherit;font-size:.875rem">
+            </div>
+            <div><label
+                style="font-size:.67rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px;display:block">Taille</label>
+              <select id="qrsz" onchange="if(qrCI)genQR()"
+                style="width:100%;padding:9px 12px;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:inherit;font-size:.875rem;appearance:none">
+                <option value="180">180×180 (compact)</option>
+                <option value="256" selected>256×256 (standard)</option>
+                <option value="350">350×350 (grand)</option>
+              </select>
+            </div>
+            <button class="btn bp" style="width:100%;justify-content:center" onclick="genQR()"><svg
+                xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="display:inline-block;vertical-align:middle">
+                <rect x="3" y="3" width="5" height="5" />
+                <rect x="16" y="3" width="5" height="5" />
+                <rect x="3" y="16" width="5" height="5" />
+              </svg> Générer</button>
+            <button class="btn bg_" style="width:100%;justify-content:center" id="qrdl" onclick="dlQR()" disabled><svg
+                xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="display:inline-block;vertical-align:middle">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg> Télécharger PNG</button>
+          </div>
+        </div>
+        <div class="qcard">
+          <p class="fct"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              style="display:inline-block;vertical-align:middle">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg> Prévisualisation</p>
+          <div class="qprev" id="qrprev">
+            <p style="color:var(--muted);font-size:.8rem;text-align:center">Sélectionnez un utilisateur et cliquez sur
+              Générer</p>
+          </div>
+          <div id="qrinfo"
+            style="display:none;margin-top:14px;padding:12px;background:var(--bg2);border:1px solid var(--border-soft);border-radius:8px">
+            <div class="ir"><span class="il">ID encodé</span><span class="iv ac" id="qrii">—</span></div>
+            <div class="ir"><span class="il">Utilisateur</span><span class="iv" id="qrin">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARAMÈTRES (seulement mot de passe) -->
+    <div id="tab-settings" class="tc">
+      <div class="stit"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="display:inline-block;vertical-align:middle;margin-right:4px">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>Configuration</div>
+      <div class="sgrid">
+        <div class="ss">
+          <div class="ssh"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              style="display:inline-block;vertical-align:middle">
+              <path
+                d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+            </svg> Changer le mot de passe</div>
+          <div class="ssb">
+            <div class="sfg"><label>Actuel</label>
+              <div class="pw"><input type="password" id="cp1" placeholder="••••••••"><button type="button"
+                  class="eye-btn" onclick="tp('cp1','c1o','c1f')"><span id="c1o"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg></span><span id="c1f" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                      height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg></span></button></div>
+            </div>
+            <div class="sfg"><label>Nouveau</label>
+              <div class="pw"><input type="password" id="cp2" placeholder="••••••••"><button type="button"
+                  class="eye-btn" onclick="tp('cp2','c2o','c2f')"><span id="c2o"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg></span><span id="c2f" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                      height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg></span></button></div>
+            </div>
+            <div class="sfg" style="margin-bottom:16px"><label>Confirmer</label>
+              <div class="pw"><input type="password" id="cp3" placeholder="••••••••"><button type="button"
+                  class="eye-btn" onclick="tp('cp3','c3o','c3f')"><span id="c3o"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg></span><span id="c3f" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                      height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg></span></button></div>
+            </div>
+            <button class="btn bp" style="width:100%;justify-content:center" onclick="changePwd()"><svg
+                xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="display:inline-block;vertical-align:middle">
+                <path
+                  d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+              </svg> Mettre à jour</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL MODIFIER -->
+  <div class="mb" id="em" onclick="cbg(event,'em')">
+    <div class="modal">
+      <div class="mh"><span class="mt_"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg> Modifier l'utilisateur</span><button class="mc" onclick="cm('em')"><svg
+            xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="display:inline-block;vertical-align:middle">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg></button></div>
+      <input type="hidden" id="eid">
+      <div class="fm"><label
+          style="font-size:.67rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px;display:block">Nom
+          *</label>
+        <input type="text" id="enom" required
+          style="width:100%;padding:9px 12px;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:inherit;font-size:.875rem">
+      </div>
+      <div class="fm"><label
+          style="font-size:.67rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px;display:block">Prénom
+          *</label>
+        <input type="text" id="epren" required
+          style="width:100%;padding:9px 12px;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:inherit;font-size:.875rem">
+      </div>
+      <p style="font-size:.68rem;color:var(--muted);margin:8px 0"><svg xmlns="http://www.w3.org/2000/svg" width="12"
+          height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>L'ID, rôle et mot de passe ne sont pas modifiables ici.</p>
+      <div class="ma">
+        <button class="btn bg_" onclick="cm('em')">Annuler</button>
+        <button class="btn bp" onclick="saveEdit()"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+            <polyline points="20 6 9 17 4 12" />
+          </svg> Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL QR RAPIDE -->
+  <div class="mb" id="qm" onclick="cbg(event,'qm')">
+    <div class="modal">
+      <div class="mh"><span class="mt_"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px">
+            <rect x="3" y="3" width="5" height="5" />
+            <rect x="16" y="3" width="5" height="5" />
+            <rect x="3" y="16" width="5" height="5" />
+            <path d="M21 16h-3v3" />
+            <path d="M21 21h-1" />
+            <path d="M16 21v-3" />
+          </svg> QR — <span id="qmn"></span></span><button class="mc" onclick="cm('qm')"><svg
+            xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="display:inline-block;vertical-align:middle">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg></button></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0">
+        <div id="qmc" style="background:#fff;padding:14px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.3)">
+        </div>
+        <p id="qmid"
+          style="font-family:'Courier New',monospace;font-size:1.2rem;font-weight:900;color:var(--accent);letter-spacing:3px">
+        </p>
+        <button class="btn bp" onclick="dlQRm()"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" style="display:inline-block;vertical-align:middle">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg> Télécharger PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROFIL UTILISATEUR -->
+  <div class="mb" id="pm" onclick="cbg(event,'pm')">
+    <div class="modal" style="max-width: 380px;">
+      <div class="mh"><span class="mt_"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg> Profil utilisateur</span><button class="mc" onclick="cm('pm')"><svg xmlns="http://www.w3.org/2000/svg"
+            width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg></button></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+        <img id="profile-photo" class="profile-photo" src="" alt="Photo">
+        <div class="profile-info">
+          <div class="profile-name" id="profile-name"></div>
+          <div class="profile-status" id="profile-status"></div>
+        </div>
+      </div>
+      <div class="ma" style="justify-content:center;margin-top:20px;">
+        <button class="btn bp" onclick="cm('pm')">Fermer</button>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    // ── Données initiales ─────────────────────────────────────────────
+    var INIT_LOGS = {{ init_logs | tojson | default ('[]') }};
+    var CHART_HOURS = {{ chart_hours | tojson | default ('[]') }};
+    var CHART_7DAYS = {{ chart_7days | tojson | default ('[]') }};
+    var ALL_USERS_QR = {{ all_users | map(attribute = 'id') | list | tojson | default ('[]') }};
+    var SESSION_TO = {{ session_lifetime | default (900) }};
+    var ALL_U = {{ all_users | list | tojson | default ('[]') }};
+    var PRESENTS_DATA = {{ presents | map(attribute = 'id') | list | tojson | default ('[]') }};
+
+    // ── Utilitaires ───────────────────────────────────────────────────
+    function esc(s) { var d = document.createElement('div'); d.appendChild(document.createTextNode(s)); return d.innerHTML }
+    function $_(id) { return document.getElementById(id) }
+    function st(id, v) { var e = $_(id); if (e && String(e.textContent) !== String(v)) e.textContent = v }
+    var SVC = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>';
+    var SVD = '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4H6a2 2 0 0 0-2 2v14"/><path d="M4 20h16"/><rect x="13" y="4" width="7" height="16" rx="1"/></svg>';
+
+    // ── Thème ─────────────────────────────────────────────────────────
+    var _html = document.documentElement;
+    function applyThm(t) { _html.setAttribute('data-theme', t); var lb = $_('tlbl'); if (lb) lb.textContent = t === 'dark' ? 'Clair' : 'Sombre'; try { localStorage.setItem('st_t', t) } catch (e) { } updChTh() }
+    function toggleThm() { applyThm(_html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark') }
+    (function () { try { var s = localStorage.getItem('st_t'); if (s === 'light' || s === 'dark') applyThm(s) } catch (e) { } })();
+
+    // ── Tabs ──────────────────────────────────────────────────────────
+    var TABS = ['dashboard', 'analytics', 'users', 'history', 'qr', 'settings'];
+    function sw(name) {
+      TABS.forEach(function (t) { var c = $_('tab-' + t), b = $_('btn-tab-' + t); if (c) c.classList.remove('active'); if (b) b.classList.remove('active') });
+      var c = $_('tab-' + name), b = $_('btn-tab-' + name); if (c) c.classList.add('active'); if (b) b.classList.add('active');
+      try { localStorage.setItem('st_tab', name) } catch (e) { }
+      if (name === 'analytics') setTimeout(initCharts, 80);
+    }
+    (function () { var url = new URLSearchParams(window.location.search).get('tab'); var s = null; try { s = localStorage.getItem('st_tab') } catch (e) { } sw(url || (TABS.indexOf(s) !== -1 ? s : 'dashboard')) })();
+
+    // ── Eye toggle ────────────────────────────────────────────────────
+    function tp(i, o, f) { var el = $_(i), eo = $_(o), ef = $_(f); if (!el) return; el.type = el.type === 'password' ? 'text' : 'password'; if (eo) eo.style.display = el.type === 'password' ? 'inline-flex' : 'none'; if (ef) ef.style.display = el.type === 'password' ? 'none' : 'inline-flex' }
+
+    // ── Toast ─────────────────────────────────────────────────────────
+    var _tTimer = null;
+    function showToast(msg, type) {
+      var t = $_('toast'); if (!t) return;
+      t.className = (type === 'success' ? 'toast-s' : 'toast-e'); t.innerHTML = (type === 'success' ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>') + msg;
+      clearTimeout(_tTimer); t.classList.add('show'); _tTimer = setTimeout(function () { t.classList.remove('show') }, 4000);
+    }
+    {% if toast %} showToast("{{ toast }}", "{{ toast_type }}"); {% endif %}
+
+    // ── User Profile Modal ────────────────────────────────────────────
+    function showUserProfile(userId) {
+      fetch('/api/user/' + userId)
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.success) {
+            var isPresent = PRESENTS_DATA.includes(userId);
+            $_('profile-photo').src = data.photo ? '/photos/' + data.photo : '';
+            $_('profile-name').textContent = data.prenom + ' ' + data.nom;
+            var statusEl = $_('profile-status');
+            if (isPresent) {
+              statusEl.textContent = '✓ Présent';
+              statusEl.className = 'profile-status present';
+            } else {
+              statusEl.textContent = '✗ Absent';
+              statusEl.className = 'profile-status absent';
+            }
+            om('pm');
+          } else {
+            showToast(data.message || 'Erreur', 'error');
+          }
+        })
+        .catch(function () { showToast('Erreur de chargement', 'error'); });
+    }
+
+    // ── Modals ────────────────────────────────────────────────────────
+    function om(id) { $_(id).classList.add('open') }
+    function cm(id) { $_(id).classList.remove('open') }
+    function cbg(e, id) { if (e.target === $_(id)) cm(id) }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.mb.open').forEach(function (m) { m.classList.remove('open') }) });
+    function opnEdit(id, nom, prenom) { $_('eid').value = id; $_('enom').value = nom; $_('epren').value = prenom; om('em'); setTimeout(function () { $_('enom').focus() }, 80) }
+    function saveEdit() {
+      var id = $_('eid').value, nom = $_('enom').value, prenom = $_('epren').value;
+      var fd = new FormData(); fd.append('edit_id', id); fd.append('edit_nom', nom); fd.append('edit_prenom', prenom);
+      fetch('/api/users/edit', { method: 'POST', body: fd }).then(function (r) { return r.json() }).then(function (d) { showToast(d.message, d.success ? 'success' : 'error'); cm('em'); if (d.success) setTimeout(function () { location.reload() }, 1000) });
+    }
+
+    // ── Dropdown ──────────────────────────────────────────────────────
+    function tDD(id) { $_(id).classList.toggle('open') }
+    document.addEventListener('click', function (e) { document.querySelectorAll('.ddm.open').forEach(function (m) { if (!m.closest('.dd').contains(e.target)) m.classList.remove('open') }) });
+
+    // ── CRUD Users ────────────────────────────────────────────────────
+    function addUser() {
+      var nom = $_('u-nom').value.trim(), prenom = $_('u-prenom').value.trim();
+      if (!nom || !prenom) { showToast('Nom et prénom obligatoires', 'error'); return }
+      var fd = new FormData(); fd.append('new_nom', nom); fd.append('new_prenom', prenom); fd.append('new_role', $_('u-role').value); fd.append('new_password', $_('u-pass').value); fd.append('new_custom_id', $_('u-cid').value);
+      fetch('/api/users/add', { method: 'POST', body: fd }).then(function (r) { return r.json() }).then(function (d) { showToast(d.message, d.success ? 'success' : 'error'); if (d.success) setTimeout(function () { location.reload() }, 1200) });
+    }
+    function delUser(id, name) {
+      if (!confirm('Supprimer ' + name + ' ?')) return;
+      var fd = new FormData(); fd.append('delete_id', id);
+      fetch('/api/users/delete', { method: 'POST', body: fd }).then(function (r) { return r.json() }).then(function (d) { showToast(d.message, d.success ? 'success' : 'error'); if (d.success) setTimeout(function () { location.reload() }, 1000) });
+    }
+
+    // ── CRUD Logs ─────────────────────────────────────────────────────
+    function delLogs(scope) {
+      var msg = scope === 'today' ? "Supprimer les logs d'aujourd'hui ?" : "Effacer TOUT l'historique ? Irréversible.";
+      if (!confirm(msg)) return;
+      var fd = new FormData(); fd.append('scope', scope);
+      fetch('/api/logs/delete', { method: 'POST', body: fd }).then(function (r) { return r.json() }).then(function (d) { showToast(d.message, d.success ? 'success' : 'error') });
+    }
+
+    // ── Mot de passe ──────────────────────────────────────────────────
+    function changePwd() {
+      var fd = new FormData(); fd.append('current_pass', $_('cp1').value); fd.append('new_pass', $_('cp2').value); fd.append('confirm_pass', $_('cp3').value);
+      fetch('/api/password/change', { method: 'POST', body: fd }).then(function (r) { return r.json() }).then(function (d) { showToast(d.message, d.success ? 'success' : 'error'); if (d.success) { $_('cp1').value = ''; $_('cp2').value = ''; $_('cp3').value = '' } });
+    }
+
+    // ── Recherche utilisateurs ────────────────────────────────────────
+    function filtU(q) {
+      q = q.toLowerCase().trim(); var rows = document.querySelectorAll('#utb tr'), cnt = 0;
+      rows.forEach(function (r) { var ok = q === '' || r.getAttribute('data-s').includes(q); r.style.display = ok ? '' : 'none'; if (ok) cnt++ });
+      $_('nour').style.display = (cnt === 0 && q !== '') ? 'flex' : 'none'; var b = $_('ucb'); if (b) b.textContent = '(' + cnt + ')';
+    }
+    function clrU() { var i = $_('usrch'); if (i) { i.value = ''; filtU(''); i.focus() } }
+
+    // ── Filtre logs ───────────────────────────────────────────────────
+    function fLog(t) {
+      ['all', 'entree', 'sortie'].forEach(function (x) { var c = $_(x === 'all' ? 'fa' : x === 'entree' ? 'fe' : 'fs'); if (c) c.className = 'chip' + (x === t ? ' c' + (x === 'all' ? 'a' : x === 'entree' ? 'e' : 's') : '') });
+      document.querySelectorAll('#ltb tr').forEach(function (r) { r.style.display = (t === 'all' || r.getAttribute('data-type') === t) ? '' : 'none' });
+    }
+
+    // ── Export CSV ────────────────────────────────────────────────────
+    function expCSV() {
+      var rows = document.querySelectorAll('#ltb tr'); if (!rows.length) { alert('Aucun log.'); return }
+      var csv = 'ID Log,ID User,Nom,Prenom,Action,Date Heure\n';
+      rows.forEach(function (r) { if (r.style.display === 'none') return; var c = r.querySelectorAll('td'); if (c.length < 6) return; var b = c[4].querySelector('.badge'); csv += [c[0].textContent.trim(), c[2].textContent.trim(), '"' + c[3].textContent.trim() + '"', '"' + c[4].textContent.trim() + '"', '"' + (b ? b.textContent.trim() : '') + '"', '"' + c[5].textContent.trim() + '"'].join(',') + '\n' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'sanitech_logs_' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+    }
+
+    // ── Son ───────────────────────────────────────────────────────────
+    var actx = null, sndOn = true;
+    function getCtx() { if (!actx) try { actx = new (window.AudioContext || window.webkitAudioContext)() } catch (e) { } return actx }
+    function playSound(type) { if (!sndOn) return; var ctx = getCtx(); if (!ctx) return; if (ctx.state === 'suspended') { ctx.resume(); return } var now = ctx.currentTime, freqs = type === 'entree' ? [440, 660] : [660, 440]; freqs.forEach(function (f, i) { var o = ctx.createOscillator(), g = ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, now + i * .18); g.gain.linearRampToValueAtTime(.24, now + i * .18 + .02); g.gain.exponentialRampToValueAtTime(.001, now + i * .18 + .22); o.start(now + i * .18); o.stop(now + i * .18 + .23) }) }
+    function toggleSnd() { sndOn = !sndOn; var b = $_('sndbtn'), l = $_('sndlbl'); if (b) b.className = 'sndbtn ' + (sndOn ? 'on' : ''); if (l) l.textContent = sndOn ? 'Son' : 'Muet'; getCtx(); try { localStorage.setItem('st_snd', sndOn ? '1' : '0') } catch (e) { } }
+    (function () { try { if (localStorage.getItem('st_snd') === '0') { sndOn = false; var b = $_('sndbtn'), l = $_('sndlbl'); if (b) b.className = 'sndbtn'; if (l) l.textContent = 'Muet' } } catch (e) { } })();
+
+    // ── Session timeout ───────────────────────────────────────────────
+    var siSecs = SESSION_TO, warned = false;
+    function resetIn() { siSecs = SESSION_TO; warned = false; var w = $_('sw'); if (w) w.style.display = 'none' }
+    function tickSess() { siSecs--; if (siSecs <= 120 && !warned) { warned = true; var w = $_('sw'); if (w) w.style.display = 'flex' } var cd = $_('scd'); if (cd && siSecs <= 120) cd.textContent = siSecs; if (siSecs <= 0) window.location.href = '/logout' }
+    ['mousemove', 'keydown', 'click', 'touchstart'].forEach(function (e) { document.addEventListener(e, resetIn, { passive: true }) });
+    setInterval(tickSess, 1000);
+
+    // ── calcDuree ─────────────────────────────────────────────────────
+    function calcDuree(ts) { var d = Math.floor(Date.now() / 1000) - ts; if (d < 0) d = 0; var h = Math.floor(d / 3600), m = Math.floor((d % 3600) / 60); return h + 'h ' + (m < 10 ? '0' : '') + m + 'min' }
+    setInterval(function () { document.querySelectorAll('.duree-cell').forEach(function (td) { var ts = parseInt(td.getAttribute('data-ts'), 10); if (ts) td.textContent = calcDuree(ts) }) }, 60000);
+
+    // ── Notification toast scan ───────────────────────────────────────
+    var nq = [];
+    function showNotif(l) {
+      var div = document.createElement('div'); var e = l.type === 'entree';
+      div.style.cssText = 'position:fixed;right:22px;z-index:8888;padding:11px 16px;border-radius:10px;font-family:inherit;font-size:.84rem;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px;transition:opacity .4s,transform .4s;max-width:300px;background:var(--card);' + (e ? 'border:1px solid rgba(0,230,118,.35);color:var(--green)' : 'border:1px solid rgba(255,68,102,.35);color:var(--red)');
+      div.style.top = (72 + nq.length * 58) + 'px'; div.innerHTML = (e ? SVC : SVD) + '&nbsp;' + (e ? 'Entrée' : 'Sortie') + ' — ' + esc(l.prenom) + ' ' + esc(l.nom);
+      nq.push(div); document.body.appendChild(div);
+      setTimeout(function () { div.style.opacity = '0'; div.style.transform = 'translateX(20px)'; setTimeout(function () { if (div.parentNode) div.parentNode.removeChild(div); nq.splice(nq.indexOf(div), 1) }, 400) }, 3500);
+    }
+
+    // ── WebSocket ─────────────────────────────────────────────────────
+    var knownIds = new Set(INIT_LOGS.map(function (l) { return l.id }));
+    var _lastPSig = '';
+    function setWSI(state, txt) { var i = $_('wsi'), t = $_('wst'); if (!i) return; i.className = 'wsi ' + (state || ''); if (t) t.textContent = txt; var ws = $_('ws-settings'); if (ws) ws.textContent = state === 'connected' ? 'Actif' : 'Déconnecté' }
+    function applyData(d) {
+      if (d.stats) { var s = d.stats; st('sp', s.presents); st('se', s.entrees); st('ss', s.sorties); st('su', s.users); st('sa', s.admins); st('sl', s.logs) }
+      if (d.presents !== undefined) {
+        PRESENTS_DATA = d.presents.map(function (p) { return p.id });
+        var sig = JSON.stringify(d.presents.map(function (p) { return { id: p.id, ts: p.entree_ts } }));
+        if (sig !== _lastPSig) { _lastPSig = sig; var pe = $_('pe'), pw = $_('pw'), ptb = $_('ptb'); if (ptb) { if (!d.presents.length) { if (pw) pw.style.display = 'none'; if (pe) pe.style.display = 'flex' } else { if (pw) pw.style.display = ''; if (pe) pe.style.display = 'none'; ptb.innerHTML = d.presents.map(function (p) { return '<tr><td>' + (p.photo ? '<img class="u-photo" src="/photos/' + p.photo + '" alt="" onclick="showUserProfile(' + p.id + ')">' : '<div class="u-ph" onclick="showUserProfile(' + p.id + ')">' + (p.prenom.charAt(0) + p.nom.charAt(0)).toUpperCase() + '</div>') + '</td><td><span class="idc">' + p.id + '</span></td><td>' + esc(p.nom) + '</td><td>' + esc(p.prenom) + '</td><td>' + p.entree + '</td><td class="duree-cell" data-ts="' + p.entree_ts + '">' + calcDuree(p.entree_ts) + '</td></tr>' }).join('') } } }
+      }
+      if (d.logs !== undefined) {
+        var newL = d.logs.filter(function (l) { return !knownIds.has(l.id) });
+        if (newL.length > 0) {
+          newL.forEach(function (l) { knownIds.add(l.id); playSound(l.type); showNotif(l) });
+          var le = $_('le'), lw = $_('lw'), ltb = $_('ltb');
+          if (ltb) {
+            if (lw) lw.style.display = ''; if (le) le.style.display = 'none';
+            var frag = document.createDocumentFragment();
+            newL.forEach(function (l) { var badge = l.type === 'entree' ? '<span class="badge be">' + SVC + ' Entrée</span>' : '<span class="badge bs">' + SVD + ' Sortie</span>'; var tr = document.createElement('tr'); tr.setAttribute('data-type', l.type); tr.innerHTML = '<td style="color:var(--muted);font-size:.73rem;font-family:\'Courier New\',monospace">' + l.id + '</td><td>' + (l.photo ? '<img class="u-photo" src="/photos/' + l.photo + '" alt="" onclick="showUserProfile(' + l.user_id + ')">' : '<div class="u-ph" onclick="showUserProfile(' + l.user_id + ')">' + (l.prenom.charAt(0) + l.nom.charAt(0)).toUpperCase() + '</div>') + '</td><td><span class="idc">' + l.user_id + '</span></td><td>' + esc(l.nom) + '</td><td>' + esc(l.prenom) + '</td><td>' + badge + '</td><td style="color:var(--text-soft);font-family:\'Courier New\',monospace;font-size:.78rem">' + l.datetime + '</td>'; frag.appendChild(tr) });
+            ltb.insertBefore(frag, ltb.firstChild);
+            while (ltb.rows.length > 50) ltb.deleteRow(ltb.rows.length - 1);
+            if (d.chart) updHChart(d.chart);
+          }
+        }
+      }
+      var t = d.time || new Date().toLocaleTimeString('fr-FR'); st('lupd', t); var rs = $_('rstat'); if (rs && rs.textContent !== 'Mis à jour à ' + t) rs.textContent = 'Mis à jour à ' + t;
+    }
+
+    // WS avec fallback polling
+    var ws = null, wsTimer = null, _pollStarted = false;
+    function connectWS() {
+      var proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      var url = proto + '//' + location.hostname + (location.port && location.port !== '80' ? ':' + location.port : '') + '/ws';
+      setWSI('', 'Connexion...');
+      try {
+        ws = new WebSocket(url);
+        ws.onopen = function () { clearTimeout(wsTimer); setWSI('connected', 'Connecté'); var rs = $_('rstat'); if (rs) rs.textContent = 'Temps réel via WebSocket' };
+        ws.onmessage = function (e) { try { applyData(JSON.parse(e.data)) } catch (err) { } };
+        ws.onclose = function () { setWSI('error', 'WS déconnecté'); wsTimer = setTimeout(connectWS, 4000); if (!_pollStarted) { _pollStarted = true; startPoll(); } };
+        ws.onerror = function () { ws.close() };
+      } catch (e) { setWSI('error', 'Polling actif'); if (!_pollStarted) { _pollStarted = true; startPoll(); } }
+    }
+    function startPoll() { setInterval(function () { if (ws && ws.readyState === WebSocket.OPEN) return; fetch('/api/dashboard', { credentials: 'same-origin' }).then(function (r) { return r.json() }).then(function (d) { applyData(d) }).catch(function () { setWSI('error', 'Erreur réseau') }) }, 2000) }
+    connectWS();
+
+    // ── Chart.js ──────────────────────────────────────────────────────
+    var chH = null, ch7 = null, chI = false;
+    function initCharts() {
+      if (chI) return; chI = true; var dk = _html.getAttribute('data-theme') === 'dark'; var gc = dk ? 'rgba(27,46,74,.7)' : 'rgba(200,218,238,.7)'; var lc = dk ? '#3e5470' : '#7a96bb'; Chart.defaults.font.family = "'Segoe UI',system-ui,sans-serif"; Chart.defaults.font.size = 11; var c = $_('chH'); if (c && !chH) { chH = new Chart(c, { type: 'bar', data: { labels: CHART_HOURS.map(function (h) { return h.label || h.h }), datasets: [{ label: 'Entrées', data: CHART_HOURS.map(function (h) { return h.entrees || h.e || 0 }), backgroundColor: 'rgba(0,230,118,.7)', borderColor: 'rgba(0,230,118,1)', borderWidth: 1, borderRadius: 4 }, { label: 'Sorties', data: CHART_HOURS.map(function (h) { return h.sorties || h.s || 0 }), backgroundColor: 'rgba(255,68,102,.6)', borderColor: 'rgba(255,68,102,1)', borderWidth: 1, borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { labels: { color: lc } } }, scales: { x: { ticks: { color: lc }, grid: { color: gc } }, y: { ticks: { color: lc, stepSize: 1 }, grid: { color: gc }, beginAtZero: true } } } }) } var c7 = $_('ch7'); if (c7 && !ch7) { ch7 = new Chart(c7, { type: 'line', data: { labels: CHART_7DAYS.map(function (d) { return d.label }), datasets: [{ label: 'Entrées', data: CHART_7DAYS.map(function (d) { return d.entrees }), borderColor: 'rgba(79,168,255,1)', backgroundColor: 'rgba(79,168,255,.12)', tension: .4, fill: true, pointRadius: 4, pointBackgroundColor: 'rgba(79,168,255,1)' }, { label: 'Sorties', data: CHART_7DAYS.map(function (d) { return d.sorties }), borderColor: 'rgba(167,139,250,1)', backgroundColor: 'rgba(167,139,250,.1)', tension: .4, fill: true, pointRadius: 4, pointBackgroundColor: 'rgba(167,139,250,1)' }] }, options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { labels: { color: lc } } }, scales: { x: { ticks: { color: lc }, grid: { color: gc } }, y: { ticks: { color: lc, stepSize: 1 }, grid: { color: gc }, beginAtZero: true } } } }) }
+    }
+    function updChTh() { if (!chI) return; var dk = _html.getAttribute('data-theme') === 'dark'; var gc = dk ? 'rgba(27,46,74,.7)' : 'rgba(200,218,238,.7)'; var lc = dk ? '#3e5470' : '#7a96bb';[chH, ch7].forEach(function (c) { if (!c) return; c.options.scales.x.ticks.color = lc; c.options.scales.y.ticks.color = lc; c.options.scales.x.grid.color = gc; c.options.scales.y.grid.color = gc; if (c.options.plugins.legend) c.options.plugins.legend.labels.color = lc; c.update() }) }
+    function updHChart(data) { if (!chH || !data) return; chH.data.datasets[0].data = data.map(function (h) { return h.entrees || 0 }); chH.data.datasets[1].data = data.map(function (h) { return h.sorties || 0 }); chH.update('none') }
+
+    // ── QR Code ───────────────────────────────────────────────────────
+    var qrCI = null, qrCN = '';
+    function qrSel(v) {
+      if (!v) { $_('qrUserPreview').classList.remove('show'); return; }
+      var o = document.querySelector('#qrsel option[value="' + v + '"]');
+      var nom = o ? o.getAttribute('data-nom') : '', pre = o ? o.getAttribute('data-prenom') : '';
+      $_('qrid').value = v;
+      $_('qrname').value = pre + ' ' + nom;
+      qrCI = v;
+      qrCN = pre + ' ' + nom;
+      var preview = $_('qrUserPreview');
+      preview.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg> <strong>' + pre + ' ' + nom + '</strong> (ID: ' + v + ')';
+      preview.classList.add('show');
+    }
+    function qrId(v) { qrCI = v; $_('qrUserPreview').classList.remove('show'); }
+    function genQR() { var id = $_('qrid').value || qrCI; var name = $_('qrname').value || ''; var sz = parseInt($_('qrsz').value) || 256; if (!id || id < 1 || id > 100) { alert('ID invalide (1–100).'); return } qrCI = id; qrCN = name; var prev = $_('qrprev'); prev.innerHTML = ''; var con = document.createElement('div'); con.style = 'background:#fff;padding:10px;border-radius:8px'; prev.appendChild(con); new QRCode(con, { text: String(id), width: sz, height: sz, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.H }); var bd = document.createElement('div'); bd.className = 'qidb'; bd.textContent = 'ID : ' + String(id).padStart(3, '0'); prev.appendChild(bd); if (name) { var nl = document.createElement('p'); nl.style = 'font-size:.85rem;color:var(--text-soft);font-weight:600'; nl.textContent = name; prev.appendChild(nl) } $_('qrinfo').style.display = 'block'; $_('qrii').textContent = id; $_('qrin').textContent = name || '—'; $_('qrdl').disabled = false }
+    function dlQR() { if (!qrCI) return; var con = document.querySelector('#qrprev div'); if (!con) return; var canvas = con.querySelector('canvas'); var img = con.querySelector('img'); var a = document.createElement('a'); a.download = 'QR_SANITECH_ID' + String(qrCI).padStart(3, '0') + '.png'; if (canvas) a.href = canvas.toDataURL('image/png'); else if (img) a.href = img.src; else return; a.click() }
+    function opnQRU(id, nom, prenom) { $_('qmn').textContent = prenom + ' ' + nom; $_('qmid').textContent = 'ID : ' + String(id).padStart(3, '0'); var con = $_('qmc'); con.innerHTML = ''; new QRCode(con, { text: String(id), width: 220, height: 220, colorDark: '#000', colorLight: '#fff', correctLevel: QRCode.CorrectLevel.H }); om('qm') }
+    function dlQRm() { var con = $_('qmc'), id = $_('qmid').textContent.replace(/\D/g, ''); var canvas = con.querySelector('canvas'); var img = con.querySelector('img'); var a = document.createElement('a'); a.download = 'QR_SANITECH_ID' + id + '.png'; if (canvas) a.href = canvas.toDataURL('image/png'); else if (img) a.href = img.src; else return; a.click() }
+
+    // ── Upload photo profil ───────────────────────────────────────────
+    function uploadPhoto(uid, input) {
+      var file = input.files[0]; if (!file) return;
+      var fd = new FormData(); fd.append('user_id', uid); fd.append('photo', file);
+      fetch('/api/users/photo', { method: 'POST', body: fd })
+        .then(function (r) { return r.json() })
+        .then(function (d) {
+          showToast(d.message, d.success ? 'success' : 'error');
+          if (d.success) {
+            var el = document.getElementById('uph-' + uid);
+            if (el) {
+              var img = document.createElement('img');
+              img.className = 'u-photo'; img.id = 'uph-' + uid;
+              img.src = '/photos/' + d.photo + '?t=' + Date.now();
+              img.onclick = function () { showUserProfile(uid); };
+              el.parentNode.replaceChild(img, el);
+            }
+          }
+          input.value = '';
+        });
+    }
+  </script>
+</body>
+
+</html>

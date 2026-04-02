@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+mysql-connector-python
+bcrypt
+jinja2
+python-multipart
+websockets
+itsdangerous
